@@ -3,19 +3,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ArrowUp } from 'lucide-react';
 
 import { AnimationProvider } from './context/AnimationContext';
-import TextAnimations,      { textMeta }       from './sections/TextAnimations';
-import ButtonAnimations,    { buttonMeta }     from './sections/ButtonAnimations';
-import CardAnimations,      { cardMeta }       from './sections/CardAnimations';
-import ScrollAnimations,    { scrollMeta }     from './sections/ScrollAnimations';
-import BackgroundEffects,   { bgMeta }         from './sections/BackgroundEffects';
-import TransitionEffects,   { transitionMeta } from './sections/TransitionEffects';
+import TextAnimations,         { textMeta }         from './sections/TextAnimations';
+import ButtonAnimations,       { buttonMeta }       from './sections/ButtonAnimations';
+import CardAnimations,         { cardMeta }         from './sections/CardAnimations';
+import ScrollAnimations,       { scrollMeta }       from './sections/ScrollAnimations';
+import BackgroundEffects,      { bgMeta }           from './sections/BackgroundEffects';
+import TransitionEffects,      { transitionMeta }   from './sections/TransitionEffects';
+import ECommerceAnimations,    { ecommerceMeta }    from './sections/ECommerceAnimations';
+import AuthAnimations,         { authMeta }         from './sections/AuthAnimations';
+import UIActionsAnimations,    { uiActionsMeta }    from './sections/UIActionsAnimations';
+import DashboardAnimations,    { dashboardMeta }    from './sections/DashboardAnimations';
+import BrandAnimations,        { brandMeta }        from './sections/BrandAnimations';
 
-const SECTIONS = [textMeta, buttonMeta, cardMeta, scrollMeta, bgMeta, transitionMeta];
+const SECTIONS = [
+  textMeta, buttonMeta, cardMeta, scrollMeta, bgMeta, transitionMeta,
+  ecommerceMeta, authMeta, uiActionsMeta, dashboardMeta, brandMeta,
+];
 
 /* ── Navigation ── */
 function Nav() {
   const [active, setActive] = useState('text');
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -34,48 +43,89 @@ function Nav() {
 
   return (
     <motion.header
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3"
+      className="fixed top-0 left-0 right-0 z-50 px-4 py-3"
       animate={{
-        background: scrolled ? 'rgba(2,2,8,0.9)' : 'transparent',
+        background: scrolled ? 'rgba(2,2,8,0.92)' : 'transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'blur(0px)',
         borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
       }}
       transition={{ duration: 0.3 }}
     >
-      {/* Logo */}
-      <a href="#text" className="flex items-center gap-2 text-sm font-bold text-white">
-        <Sparkles size={16} className="text-indigo-400" />
-        <span className="hidden sm:inline" style={{ color: '#a5b4fc' }}>Animation</span>
-        <span className="hidden sm:inline text-slate-500 font-normal">Showcase</span>
-      </a>
+      <div className="max-w-6xl mx-auto flex items-center justify-between">
+        {/* Logo */}
+        <a href="#text" className="flex items-center gap-2 text-sm font-bold text-white shrink-0">
+          <Sparkles size={16} className="text-pink-400" />
+          <span className="hidden sm:inline text-slate-300">Animation</span>
+          <span className="hidden sm:inline text-slate-600 font-normal">Showcase</span>
+        </a>
 
-      {/* Section pills */}
-      <nav className="flex items-center gap-1 rounded-2xl p-1"
-        style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-        {SECTIONS.map(s => {
-          const isActive = active === s.id;
-          return (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="relative px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-colors z-10"
-              style={{ color: isActive ? 'white' : '#475569' }}
-              onClick={() => setActive(s.id)}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="nav-active"
-                  className="absolute inset-0 rounded-xl"
-                  style={{ background: `${s.color}30`, border: `1px solid ${s.color}50` }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10 hidden sm:inline">{s.label}</span>
-              <span className="relative z-10 sm:hidden"><s.Icon size={13} /></span>
-            </a>
-          );
-        })}
-      </nav>
+        {/* Desktop nav — scrollable pill row */}
+        <nav className="hidden md:flex items-center gap-1 rounded-2xl p-1 overflow-x-auto max-w-[640px]"
+          style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
+          {SECTIONS.map(s => {
+            const isActive = active === s.id;
+            return (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="relative px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-colors z-10 shrink-0"
+                style={{ color: isActive ? 'white' : '#475569' }}
+                onClick={() => setActive(s.id)}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-xl"
+                    style={{ background: `${s.color}30`, border: `1px solid ${s.color}50` }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                  />
+                )}
+                <span className="relative z-10">{s.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center text-slate-400"
+          style={{ background: 'rgba(255,255,255,0.05)' }}
+          onClick={() => setMobileOpen(o => !o)}
+        >
+          <span className="text-lg">{mobileOpen ? '✕' : '☰'}</span>
+        </button>
+      </div>
+
+      {/* Mobile dropdown */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, height: 0 }}
+            animate={{ opacity: 1, y: 0, height: 'auto' }}
+            exit={{ opacity: 0, y: -10, height: 0 }}
+            className="md:hidden overflow-hidden px-4 pt-2"
+          >
+            <div className="grid grid-cols-2 gap-1 pb-3">
+              {SECTIONS.map(s => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  onClick={() => { setActive(s.id); setMobileOpen(false); }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold"
+                  style={{
+                    background: active === s.id ? `${s.color}20` : 'rgba(255,255,255,0.04)',
+                    color: active === s.id ? s.color : '#475569',
+                    border: `1px solid ${active === s.id ? s.color + '40' : 'transparent'}`,
+                  }}
+                >
+                  <s.Icon size={12} />
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }
@@ -84,12 +134,11 @@ function Nav() {
 function Hero() {
   return (
     <section className="relative min-h-[60vh] flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden">
-      {/* Background orbs */}
       {[
-        { c: '#6366f1', x: '15%',  y: '25%',  s: 380, d: 13 },
-        { c: '#8b5cf6', x: '65%',  y: '10%',  s: 320, d: 17 },
-        { c: '#06b6d4', x: '72%',  y: '55%',  s: 280, d: 11 },
-        { c: '#ec4899', x: '5%',   y: '60%',  s: 260, d: 15 },
+        { c: '#6366f1', x: '15%', y: '25%', s: 380, d: 13 },
+        { c: '#8b5cf6', x: '65%', y: '10%', s: 320, d: 17 },
+        { c: '#06b6d4', x: '72%', y: '55%', s: 280, d: 11 },
+        { c: '#ec4899', x: '5%',  y: '60%', s: 260, d: 15 },
       ].map((o, i) => (
         <motion.div key={i} className="absolute rounded-full pointer-events-none"
           style={{ width: o.s, height: o.s, left: o.x, top: o.y, background: o.c, filter: `blur(${o.s * 0.35}px)`, opacity: 0.13 }}
@@ -98,17 +147,15 @@ function Hero() {
         />
       ))}
 
-      {/* Dot grid */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
         style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
 
-      {/* Content */}
       <motion.div
         className="relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-7"
         style={{ background: '#6366f118', color: '#a5b4fc', border: '1px solid #6366f130' }}
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
       >
-        <Sparkles size={12} /> 6 Categories · 28+ Effects · 60fps · Framer Motion
+        <Sparkles size={12} /> 11 Kategori · 50+ Efekt · 60fps · Framer Motion
       </motion.div>
 
       <motion.h1
@@ -120,10 +167,10 @@ function Hero() {
       </motion.h1>
 
       <motion.p
-        className="relative z-10 text-slate-400 text-lg max-w-md mx-auto mb-10"
+        className="relative z-10 text-slate-400 text-lg max-w-lg mx-auto mb-10"
         initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.18 }}
       >
-        A living reference of every animation pattern used in modern web development — interactive, triggerrable, production-ready.
+        E-ticaret, kimlik doğrulama, paneller ve daha fazlası — production-ready animasyon referans kütüphanesi.
       </motion.p>
 
       <motion.a
@@ -134,7 +181,7 @@ function Hero() {
         whileHover={{ scale: 1.05, boxShadow: '0 0 40px #6366f170' }}
         whileTap={{ scale: 0.97 }}
       >
-        Explore Animations ↓
+        Animasyonları Keşfet ↓
       </motion.a>
     </section>
   );
@@ -165,7 +212,6 @@ function BackToTop() {
   );
 }
 
-/* ── Section divider ── */
 function Divider() {
   return (
     <div className="max-w-6xl mx-auto px-6">
@@ -174,7 +220,6 @@ function Divider() {
   );
 }
 
-/* ── Root ── */
 export default function App() {
   return (
     <AnimationProvider>
@@ -193,7 +238,16 @@ export default function App() {
         <BackgroundEffects />
         <Divider />
         <TransitionEffects />
-        {/* Footer */}
+        <Divider />
+        <ECommerceAnimations />
+        <Divider />
+        <AuthAnimations />
+        <Divider />
+        <UIActionsAnimations />
+        <Divider />
+        <DashboardAnimations />
+        <Divider />
+        <BrandAnimations />
         <footer className="text-center py-16 px-6 border-t border-white/5 mt-8">
           <p className="gradient-text-animate text-lg font-bold mb-2">Animation Showcase</p>
           <p className="text-slate-600 text-sm">React · TypeScript · Framer Motion · Tailwind CSS · Lucide React</p>

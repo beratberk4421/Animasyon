@@ -10,3 +10,9 @@ export interface Product { id: number; name: string; price: number; category: st
 export interface GalleryItem { id: number; title: string; category: string; image: string; }
 export interface Stat { label: string; value: number; suffix: string; icon: LucideIcon; }
 export interface NavItem { label: string; href: string; children?: { label: string; href: string; icon: LucideIcon }[]; }
+
+export interface ActivityItem { id: number; user: string; action: string; time: string; avatar: string; type: 'deploy' | 'comment' | 'merge' | 'alert' | 'create'; }
+export interface ChartDataPoint { label: string; value: number; }
+export interface TaskItem { id: number; title: string; done: boolean; priority: 'low' | 'medium' | 'high'; due: string; }
+export interface ServerStatus { name: string; status: 'online' | 'degraded' | 'offline'; latency: number; region: string; }
+export interface ModuleDef { id: string; label: string; icon: LucideIcon; group: string; badge?: string; }

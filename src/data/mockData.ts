@@ -6,6 +6,7 @@ import {
 import type {
   Feature, PricingPlan, Testimonial, FAQItem, TeamMember,
   TimelineEvent, Product, GalleryItem, Stat, NavItem,
+  ActivityItem, ChartDataPoint, TaskItem, ServerStatus,
 } from '../types';
 
 export const navItems: NavItem[] = [
@@ -113,3 +114,49 @@ export const stats: Stat[] = [
 
 export const galleryCategories = ['All', 'Nature', 'Architecture', 'People'];
 export const productCategories = ['All', 'Audio', 'Wearables', 'Accessories'];
+
+export const activityFeed: ActivityItem[] = [
+  { id: 1, user: 'Sarah Chen', action: 'deployed v2.4.1 to production', time: '2 min ago', avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop', type: 'deploy' },
+  { id: 2, user: 'Marcus Johnson', action: 'commented on PR #842', time: '12 min ago', avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop', type: 'comment' },
+  { id: 3, user: 'Elena Rodriguez', action: 'merged feature/auth-flow', time: '34 min ago', avatar: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop', type: 'merge' },
+  { id: 4, user: 'System', action: 'CPU usage spiked on us-east-1', time: '1 hr ago', avatar: '', type: 'alert' },
+  { id: 5, user: 'David Kim', action: 'created new project "Atlas"', time: '2 hr ago', avatar: 'https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop', type: 'create' },
+  { id: 6, user: 'Aisha Patel', action: 'deployed v2.4.0 to staging', time: '3 hr ago', avatar: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop', type: 'deploy' },
+];
+
+export const revenueData: ChartDataPoint[] = [
+  { label: 'Jan', value: 32 }, { label: 'Feb', value: 45 }, { label: 'Mar', value: 38 },
+  { label: 'Apr', value: 52 }, { label: 'May', value: 68 }, { label: 'Jun', value: 61 },
+  { label: 'Jul', value: 75 }, { label: 'Aug', value: 82 }, { label: 'Sep', value: 71 },
+  { label: 'Oct', value: 89 }, { label: 'Nov', value: 95 }, { label: 'Dec', value: 112 },
+];
+
+export const trafficData: ChartDataPoint[] = [
+  { label: 'Mon', value: 240 }, { label: 'Tue', value: 312 }, { label: 'Wed', value: 287 },
+  { label: 'Thu', value: 356 }, { label: 'Fri', value: 401 }, { label: 'Sat', value: 198 }, { label: 'Sun', value: 165 },
+];
+
+export const donutData = [
+  { label: 'Desktop', value: 48, color: '#6366f1' },
+  { label: 'Mobile', value: 32, color: '#8b5cf6' },
+  { label: 'Tablet', value: 14, color: '#06b6d4' },
+  { label: 'Other', value: 6, color: '#ec4899' },
+];
+
+export const taskList: TaskItem[] = [
+  { id: 1, title: 'Review Q3 analytics report', done: false, priority: 'high', due: 'Today' },
+  { id: 2, title: 'Update API documentation', done: false, priority: 'medium', due: 'Tomorrow' },
+  { id: 3, title: 'Fix login redirect bug', done: true, priority: 'high', due: 'Yesterday' },
+  { id: 4, title: 'Design new onboarding flow', done: false, priority: 'low', due: 'Next week' },
+  { id: 5, title: 'Migrate database to v2', done: false, priority: 'medium', due: 'Friday' },
+  { id: 6, title: 'Set up CI/CD pipeline', done: true, priority: 'high', due: 'Done' },
+];
+
+export const serverStatuses: ServerStatus[] = [
+  { name: 'us-east-1', status: 'online', latency: 24, region: 'Virginia' },
+  { name: 'us-west-2', status: 'online', latency: 38, region: 'Oregon' },
+  { name: 'eu-central-1', status: 'online', latency: 52, region: 'Frankfurt' },
+  { name: 'ap-southeast-1', status: 'degraded', latency: 187, region: 'Singapore' },
+  { name: 'sa-east-1', status: 'online', latency: 71, region: 'São Paulo' },
+  { name: 'ca-central-1', status: 'offline', latency: 0, region: 'Toronto' },
+];

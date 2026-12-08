@@ -1,0 +1,57 @@
+# Bilgi haritası (açık kaynak graphify, ücretsiz). Varsayılan dala her gönderimde
+# depoyu tarar, haritayı graphify-out/ klasörüne yazar (GRAPH_REPORT.md, graph.json, graph.html).
+# Kod yapay zekâsız çıkarılır; GEMINI_API_KEY secret'ı varsa belgeler de eklenir.
+# Oturumlar: önce graphify-out/GRAPH_REPORT.md, soru için `graphify query "…"` (pip install graphifyy).
+name: Graphify haritası
+
+on:
+  push:
+    paths-ignore: ['graphify-out/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphify
+  cancel-in-progress: true
+
+jobs:
+  harita:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Önbellek
+        uses: actions/cache@v4
+        with:
+          path: graphify-out/cache
+          key: graphify-${{ github.sha }}
+          restore-keys: graphify-
+      - name: graphify kur
+        run: pip install -q 'graphifyy[gemini]'
+      - name: Haritayı çıkar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            graphify extract . --backend gemini --model gemini-3.6-flash --token-budget 30000 --max-concurrency 1 \
+              || { echo "::warning::Belge çıkarımı başarısız; yalnız kod."; graphify extract . --code-only; }
+            graphify cluster-only . --backend=gemini --model=gemini-3.6-flash --max-concurrency=1 || graphify cluster-only . --no-label
+          else
+            graphify extract . --code-only
+            graphify cluster-only . --no-label
+          fi
+      - name: Haritayı kaydet
+        run: |
+          git config user.name "graphify-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A graphify-out
+          git reset -q graphify-out/cache 2>/dev/null || true
+          git diff --cached --quiet && { echo "Değişiklik yok."; exit 0; }
+          git commit -qm "graphify: haritayı güncelle [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
